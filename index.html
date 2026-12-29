@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portail de Paiement Officiel — Exaucé Ngokon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="badge">Exaucé Ngokon • Portail Officiel</div>
+    <h1>Déclaration de Paiement</h1>
+    <p>Formations • Services Numériques • Prestations &amp; Projets</p>
+  </div>
+
+  <div class="content">
+    <!-- ÉTAPE 1 : COORDONNÉES MOBILE MONEY -->
+    <div class="step-title">
+      <span class="step-num">1</span> Effectuez le transfert Mobile Money
+    </div>
+
+    <div class="momo-box">
+      <div class="momo-header">
+        <span class="momo-tag">MTN MoMo / Airtel Money</span>
+        <span class="momo-owner">Titulaire : <strong>Prémices</strong></span>
+      </div>
+
+      <div class="number-row">
+        <span class="phone-display" id="momoNumber">06 848 09 83</span>
+        <button type="button" class="btn-copy" id="copyBtn" onclick="copyNumber()">Copier le numéro</button>
+      </div>
+
+      <div class="warning-banner">
+        <strong>Consigne obligatoire :</strong> Assurez-vous que le nom affiché est bien <strong>« Prémices »</strong> avant de valider la transaction.
+      </div>
+    </div>
+
+    <!-- ÉTAPE 2 : FORMULAIRE UNIVERSEL -->
+    <div class="step-title">
+      <span class="step-num">2</span> Renseignez les détails du règlement
+    </div>
+
+    <form id="paymentForm" onsubmit="openReviewModal(event)">
+      <!-- Identité du payeur -->
+      <div class="form-group">
+        <label for="fullName">Nom et Prénom(s) ou Entreprise <span class="req">*</span></label>
+        <input type="text" id="fullName" placeholder="Ex : Ngalessami Ntsiba Sadé Obèd" required />
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="phone">Numéro WhatsApp <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="Ex : 069883822" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Adresse E-mail (notification) <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="Ex : client@email.com" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="city">Ville / Localité <span class="req">*</span></label>
+        <input type="text" id="city" placeholder="Ex : Brazzaville, Ouesso..." required />
+      </div>
+
+      <!-- Catégorie d'activité -->
+      <div class="form-group">
+        <label for="activityCategory">Catégorie de l'activité / service <span class="req">*</span></label>
+        <select id="activityCategory" onchange="handleCategoryChange()" required>
+          <option value="Formation Informatique & Programmation">Formation Informatique &amp; Programmation</option>
+          <option value="Développement Web, Logiciel & Hébergement">Développement Web, Logiciel &amp; Hébergement</option>
+          <option value="Cybersécurité, Audit & Réseaux">Cybersécurité, Audit &amp; Réseaux</option>
+          <option value="Énergie Solaire, IoT & Électronique">Énergie Solaire, IoT &amp; Électronique</option>
+          <option value="Achat de Matériel / Équipement">Achat de Matériel / Équipement</option>
+          <option value="Prestation de Service / Conseil">Prestation de Service / Conseil</option>
+          <option value="Autre activité">Autre activité (préciser ci-dessous)</option>
+        </select>
+      </div>
+
+      <!-- Raccourcis rapides si Formation -->
+      <div class="form-group" id="presetBox">
+        <label for="presetAmount">Sélection rapide (Optionnel)</label>
+        <select id="presetAmount" onchange="applyPreset()">
+          <option value="">-- Choisir un forfait prédéfini ou saisir librement --</option>
+          <option value="35000" data-reason="Inscription (5 000 FCFA) + 1ère Tranche Formation Annuelle (30 000 FCFA)">
+            Formation : Inscription + 1ère Tranche (35 000 FCFA)
+          </option>
+          <option value="30000" data-reason="2ème Tranche — Solde Formation Annuelle (30 000 FCFA)">
+            Formation : 2ème Tranche Annuelle (30 000 FCFA)
+          </option>
+          <option value="65000" data-reason="Paiement Intégral Formation Annuelle (Inscription + 2 Tranches)">
+            Formation : Paiement Intégral Annuel (65 000 FCFA)
+          </option>
+          <option value="5000" data-reason="Frais d'inscription et dossier uniquement">
+            Formation : Frais d'inscription seuls (5 000 FCFA)
+          </option>
+        </select>
+      </div>
+
+      <!-- Montant & Type de versement -->
+      <div class="row-2">
+        <div class="form-group">
+          <label for="amount">Montant envoyé (FCFA) <span class="req">*</span></label>
+          <input type="number" id="amount" min="500" step="100" placeholder="Ex : 35000" oninput="updateSummary()" required />
+        </div>
+        <div class="form-group">
+          <label for="paymentType">Nature du règlement <span class="req">*</span></label>
+          <select id="paymentType" required>
+            <option value="Acompte / 1ère Tranche">Acompte / 1ère Tranche</option>
+            <option value="Solde / 2ème Tranche">Solde / 2ème Tranche</option>
+            <option value="Paiement Intégral (Totalité)">Paiement Intégral (Totalité)</option>
+            <option value="Abonnement / Mensualité">Abonnement / Mensualité</option>
+            <option value="Frais d'inscription / Dossier">Frais d'inscription / Dossier</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Description détaillée de la raison du paiement -->
+      <div class="form-group">
+        <label for="paymentReason">Description précise de la raison du paiement <span class="req">*</span></label>
+        <textarea
+          id="paymentReason"
+          rows="3"
+          placeholder="Décrivez précisément l'objet de votre paiement (ex : 1ère tranche formation programmation, création site web, acompte installation solaire...)"
+          required
+        ></textarea>
+      </div>
+
+      <!-- Carte récapitulative dynamique -->
+      <div class="summary-card">
+        <div>
+          <div class="summary-label">Montant déclaré à vérifier</div>
+          <div class="hint" id="summaryCat" style="margin:0;">Formation Informatique &amp; Programmation</div>
+        </div>
+        <div class="summary-amount" id="summaryAmount">0 FCFA</div>
+      </div>
+
+      <!-- Détails techniques de la transaction Mobile Money -->
+      <div class="row-2">
+        <div class="form-group">
+          <label for="operator">Opérateur utilisé <span class="req">*</span></label>
+          <select id="operator" required>
+            <option value="MTN MoMo">MTN MoMo</option>
+            <option value="Airtel Money">Airtel Money</option>
+            <option value="Dépôt Agence / Espèces">Dépôt Agence / Espèces</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="txDate">Date du transfert <span class="req">*</span></label>
+          <input type="date" id="txDate" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="senderNumber">Numéro expéditeur (ayant effectué le dépôt)</label>
+        <input type="tel" id="senderNumber" placeholder="Laissez vide si identique au numéro WhatsApp" />
+      </div>
+
+      <div class="form-group">
+        <label for="txId">ID de Transaction MoMo / Référence SMS <span class="req">*</span></label>
+        <input
+          type="text"
+          id="txId"
+          class="tx-input"
+          placeholder="Ex : 10485930284"
+          minlength="4"
+          required
+        />
+        <div class="hint">Copiez exactement l'ID indiqué dans votre SMS de confirmation.</div>
+      </div>
+
+      <!-- Confirmation obligatoire -->
+      <div class="checkbox-group">
+        <input type="checkbox" id="confirmName" required />
+        <label for="confirmName">
+          Je certifie l'exactitude des informations et confirme avoir vérifié que le nom du compte destinataire était bien <strong>« Prémices »</strong> (06 848 09 83) avant de valider.
+        </label>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        <span>Vérifier le résumé avant envoi</span>
+      </button>
+    </form>
+
+    <div class="security-note">
+      Portail universel de règlement — <strong>Exaucé Ngokon</strong>.<br />
+      Validation manuelle sur contrôle de l'ID de transaction • Notification par e-mail &amp; WhatsApp.
+    </div>
+  </div>
+</div>
+
+<!-- MODALE 1 : ALERTE RÉSUMÉ AVANT ENVOI -->
+<div class="modal-overlay" id="reviewModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span class="modal-badge">Vérification Finale</span>
+      <h2>Résumé de votre paiement</h2>
+      <p>Veuillez contrôler attentivement vos informations avant l'envoi définitif.</p>
+    </div>
+
+    <div class="review-list" id="reviewList"></div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-edit" onclick="closeReviewModal()">Modifier</button>
+      <button type="button" class="btn-confirm" onclick="confirmAndSend()">Confirmer et Envoyer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE 2 : ANIMATION ULTRA STYLÉE DE 3 SECONDES -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="glow-ring">
+      <svg class="checkmark-svg" viewBox="0 0 52 52">
+        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" />
+        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+      </svg>
+    </div>
+    <h2 class="success-title">Formulaire envoyé avec succès !</h2>
+    <p class="success-desc">
+      Votre déclaration est en cours de validation manuelle.<br />
+      <strong>Vous serez notifié par adresse e-mail</strong> (<span id="notifiedEmail"></span>) dès confirmation.
+    </p>
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="redirect-hint">Redirection vers WhatsApp dans quelques instants...</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
