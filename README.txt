@@ -1,11 +1,14 @@
 PORTAIL UNIVERSEL DE PAIEMENT V2 — EXAUCÉ NGOKON
 =================================================
 
-Nouveautés intégrées dans cette version :
-1. Champ obligatoire « Adresse E-mail » pour notifier le client après validation.
-2. Fenêtre modale d'alerte récapitulative avant envoi : affiche toutes les informations saisies (montant, ID MoMo, raison, e-mail, compte « Prémices ») avec choix « Modifier » ou « Confirmer et Envoyer ».
-3. Animation de confirmation de 3 secondes (cercle lumineux animé, coche vectorielle, barre de progression de 3s) affichant le message : « Formulaire envoyé avec succès ! Vous serez notifié par adresse e-mail ».
-4. Ouverture automatique de WhatsApp (+242 06 848 09 83) à la fin des 3 secondes avec la fiche complète.
+Fonctionnalités :
+1. Déclaration structurée des règlements Mobile Money.
+2. Sélection des services, montants prédéfinis et nature du règlement.
+3. Fenêtre récapitulative avant l'envoi, avec choix « Modifier » ou « Confirmer et Envoyer ».
+4. Validation des champs, date maximale, limites de saisie et échappement des données.
+5. Copie rapide du numéro avec solution de secours pour les navigateurs sans presse-papiers.
+6. Préparation puis ouverture de WhatsApp (+242 06 848 09 83) avec la fiche complète.
+7. Interface responsive, modale accessible et respect des préférences de réduction des animations.
 
 Fichiers :
 - index.html

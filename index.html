@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="description" content="Déclarez un paiement effectué via Mobile Money à Exaucé Ngokon." />
   <title>Portail de Paiement Officiel — Exaucé Ngokon</title>
+  <meta property="og:title" content="Portail de Paiement Officiel — Exaucé Ngokon" />
+  <meta property="og:description" content="Déclaration sécurisée des paiements Mobile Money." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%231e3a8a%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2224%22 font-weight=%22700%22 fill=%22white%22>FC</text></svg>" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -29,7 +35,7 @@
 
       <div class="number-row">
         <span class="phone-display" id="momoNumber">06 848 09 83</span>
-        <button type="button" class="btn-copy" id="copyBtn" onclick="copyNumber()">Copier le numéro</button>
+        <button type="button" class="btn-copy" id="copyBtn" onclick="copyNumber()" aria-label="Copier le numéro Mobile Money">Copier le numéro</button>
       </div>
 
       <div class="warning-banner">
@@ -46,29 +52,30 @@
       <!-- Identité du payeur -->
       <div class="form-group">
         <label for="fullName">Nom et Prénom(s) ou Entreprise <span class="req">*</span></label>
-        <input type="text" id="fullName" placeholder="Ex : Ngalessami Ntsiba Sadé Obèd" required />
+        <input type="text" id="fullName" name="fullName" autocomplete="name" minlength="3" maxlength="100" placeholder="Ex : Ngalessami Ntsiba Sadé Obèd" required />
       </div>
 
       <div class="row-2">
         <div class="form-group">
           <label for="phone">Numéro WhatsApp <span class="req">*</span></label>
-          <input type="tel" id="phone" placeholder="Ex : 069883822" required />
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" minlength="8" maxlength="20" placeholder="Ex : 069883822" required />
         </div>
         <div class="form-group">
-          <label for="email">Adresse E-mail (notification) <span class="req">*</span></label>
-          <input type="email" id="email" placeholder="Ex : client@email.com" required />
+          <label for="email">Adresse E-mail (pour suivi) <span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" maxlength="150" placeholder="Ex : client@email.com" required />
         </div>
       </div>
 
       <div class="form-group">
         <label for="city">Ville / Localité <span class="req">*</span></label>
-        <input type="text" id="city" placeholder="Ex : Brazzaville, Ouesso..." required />
+        <input type="text" id="city" name="city" autocomplete="address-level2" minlength="2" maxlength="100" placeholder="Ex : Brazzaville, Ouesso..." required />
       </div>
 
       <!-- Catégorie d'activité -->
       <div class="form-group">
         <label for="activityCategory">Catégorie de l'activité / service <span class="req">*</span></label>
         <select id="activityCategory" onchange="handleCategoryChange()" required>
+          <option value="">-- Sélectionnez une catégorie --</option>
           <option value="Formation Informatique & Programmation">Formation Informatique &amp; Programmation</option>
           <option value="Développement Web, Logiciel & Hébergement">Développement Web, Logiciel &amp; Hébergement</option>
           <option value="Cybersécurité, Audit & Réseaux">Cybersécurité, Audit &amp; Réseaux</option>
@@ -103,7 +110,7 @@
       <div class="row-2">
         <div class="form-group">
           <label for="amount">Montant envoyé (FCFA) <span class="req">*</span></label>
-          <input type="number" id="amount" min="500" step="100" placeholder="Ex : 35000" oninput="updateSummary()" required />
+          <input type="number" id="amount" name="amount" min="500" max="100000000" step="100" inputmode="numeric" placeholder="Ex : 35000" oninput="updateSummary()" required />
         </div>
         <div class="form-group">
           <label for="paymentType">Nature du règlement <span class="req">*</span></label>
@@ -123,6 +130,7 @@
         <textarea
           id="paymentReason"
           rows="3"
+          maxlength="500"
           placeholder="Décrivez précisément l'objet de votre paiement (ex : 1ère tranche formation programmation, création site web, acompte installation solaire...)"
           required
         ></textarea>
@@ -155,7 +163,7 @@
 
       <div class="form-group">
         <label for="senderNumber">Numéro expéditeur (ayant effectué le dépôt)</label>
-        <input type="tel" id="senderNumber" placeholder="Laissez vide si identique au numéro WhatsApp" />
+        <input type="tel" id="senderNumber" name="senderNumber" inputmode="tel" maxlength="20" placeholder="Laissez vide si identique au numéro WhatsApp" />
       </div>
 
       <div class="form-group">
@@ -166,6 +174,8 @@
           class="tx-input"
           placeholder="Ex : 10485930284"
           minlength="4"
+          maxlength="80"
+          autocomplete="off"
           required
         />
         <div class="hint">Copiez exactement l'ID indiqué dans votre SMS de confirmation.</div>
@@ -186,31 +196,32 @@
 
     <div class="security-note">
       Portail universel de règlement — <strong>Exaucé Ngokon</strong>.<br />
-      Validation manuelle sur contrôle de l'ID de transaction • Notification par e-mail &amp; WhatsApp.
+      Validation manuelle sur contrôle de l'ID de transaction • Contact via WhatsApp.
+      Les données sont utilisées uniquement pour préparer votre déclaration et ne sont pas stockées sur ce site.
     </div>
   </div>
 </div>
 
 <!-- MODALE 1 : ALERTE RÉSUMÉ AVANT ENVOI -->
-<div class="modal-overlay" id="reviewModal">
+<div class="modal-overlay" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle" aria-describedby="reviewDescription">
   <div class="modal-card">
     <div class="modal-header">
       <span class="modal-badge">Vérification Finale</span>
-      <h2>Résumé de votre paiement</h2>
-      <p>Veuillez contrôler attentivement vos informations avant l'envoi définitif.</p>
+      <h2 id="reviewTitle">Résumé de votre paiement</h2>
+      <p id="reviewDescription">Veuillez contrôler attentivement vos informations avant l'envoi définitif.</p>
     </div>
 
     <div class="review-list" id="reviewList"></div>
 
     <div class="modal-actions">
       <button type="button" class="btn-edit" onclick="closeReviewModal()">Modifier</button>
-      <button type="button" class="btn-confirm" onclick="confirmAndSend()">Confirmer et Envoyer</button>
+      <button type="button" class="btn-confirm" id="confirmSendBtn" onclick="confirmAndSend()">Confirmer et Envoyer</button>
     </div>
   </div>
 </div>
 
 <!-- MODALE 2 : ANIMATION ULTRA STYLÉE DE 3 SECONDES -->
-<div class="success-overlay" id="successOverlay">
+<div class="success-overlay" id="successOverlay" role="status" aria-live="polite">
   <div class="success-card">
     <div class="glow-ring">
       <svg class="checkmark-svg" viewBox="0 0 52 52">
@@ -218,10 +229,10 @@
         <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
       </svg>
     </div>
-    <h2 class="success-title">Formulaire envoyé avec succès !</h2>
+    <h2 class="success-title">Déclaration prête à envoyer</h2>
     <p class="success-desc">
-      Votre déclaration est en cours de validation manuelle.<br />
-      <strong>Vous serez notifié par adresse e-mail</strong> (<span id="notifiedEmail"></span>) dès confirmation.
+      Votre fiche récapitulative est prête.<br />
+      Elle sera envoyée à notre WhatsApp pour <strong>validation manuelle</strong>.
     </p>
     <div class="progress-track">
       <div class="progress-bar" id="progressBar"></div>
